@@ -59,6 +59,7 @@
 % How my name appears in author lists (bold, as published).
 \newcommand{\me}{\textbf{Felipe de Sant'Anna Paixão}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\textcolor{linkblue}{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\textcolor{linkblue}{arXiv:#1}}}
 
 \begin{document}
 
@@ -137,6 +138,25 @@ and tools that support software development.
         University--Industry R\&D Projects. \textit{Proceedings of the XXIII Brazilian
         Symposium on Software Quality (SBQS)}, 2024. \doi{10.1145/3701625.3701627}
 \end{pubs}
+
+% Studies in progress: a short summary each, and the preprint when there is one.
+\cvsection{Ongoing\\Studies}
+\entry{\textbf{Hidden in Plain Sight: An Empirical Study about the Instruction Stacks of Coding Agents}}{2026--present}
+\detail{\me, Dhyego Tavares, Eduardo Almeida, Iftekhar Ahmed. Preprint: \arxiv{2610.37332}}
+\begin{bullets}
+  \item Studies the instructions, tool definitions, and environment context that
+        coding agents send their models, across 1,886 releases of Claude Code, Codex,
+        Gemini CLI, Qwen Code, and OpenCode: what these stacks contain, how they
+        change, and why.
+\end{bullets}
+\vspace{5pt}
+\entry{\textbf{A Benchmark for Memories in Coding Agents}}{2026--present}
+\begin{bullets}
+  \item Evaluates the two parts of a coding agent's memory system separately: how
+        memories are generated from past runs, and how one is retrieved for a new task.
+  \item Measures whether memories help coding agents solve new tasks, and whether
+        they transfer across repositories.
+\end{bullets}
 
 \cvsection{Research\\Projects}
 \entry{\textbf{Innovation in the Service of Justice}, TJES}{2026--present}
