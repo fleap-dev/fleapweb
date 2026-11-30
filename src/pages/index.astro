@@ -1,6 +1,7 @@
 ---
 // Home page: name and photo, a short intro with links, then featured papers
-// and writing (each post with a cover thumbnail) as plain lists. All copy comes from src/site.ts.
+// and writing (each post with a cover thumbnail) as cards in the style of the
+// original site. All copy comes from src/site.ts.
 import { Image } from "astro:assets"
 import { getCollection } from "astro:content"
 import Layout from "@/layouts/main.astro"
@@ -14,14 +15,17 @@ const posts = (await getCollection("blog")).sort(
 
 const links = [...site.links, { label: "Email", href: `mailto:${site.email}` }]
 
-const link =
-  "underline decoration-primary decoration-2 underline-offset-4 hover:decoration-foreground"
-const heading = "font-heading text-lg font-medium tracking-tight"
+// Raised card that grows on hover, like the link cards of the original site.
+const card =
+  "rounded-lg border bg-card p-4 shadow transition-transform duration-500 motion-safe:hover:scale-[1.02]"
+const pill =
+  "rounded-full border bg-card px-4 py-1 font-medium transition-transform duration-500 motion-safe:hover:scale-110"
+const heading = "font-heading text-xl font-bold tracking-tight"
 const meta = "font-mono text-xs text-muted-foreground"
 ---
 
 <Layout>
-  <div class="flex flex-col gap-12 py-10 md:py-14">
+  <div class="flex flex-col gap-14 py-10 md:py-14">
     <header class="flex flex-col gap-6">
       <div class="flex items-center gap-5">
         <Image
@@ -30,75 +34,84 @@ const meta = "font-mono text-xs text-muted-foreground"
           widths={[80, 160]}
           sizes="5rem"
           loading="eager"
-          class="size-20 rounded-full object-cover"
+          class="size-20 rounded-full border-2 border-border object-cover"
         />
         <div>
-          <h1 class="font-heading text-2xl font-medium tracking-tight">
+          <h1
+            class="text-gold font-heading text-3xl leading-snug font-bold tracking-tight"
+          >
             {site.name}
           </h1>
           <p class="text-muted-foreground">{site.role}</p>
         </div>
       </div>
-      <p class="max-w-prose text-lg leading-relaxed">{site.about}</p>
-      <nav aria-label="Links" class="flex gap-5 font-mono text-sm">
+      <p class="max-w-prose text-lg leading-relaxed text-muted-foreground">
+        {site.about}
+      </p>
+      <nav aria-label="Links" class="flex flex-wrap gap-3 font-mono text-sm">
         {links.map((l) => (
-          <a href={l.href} class={link}>
+          <a href={l.href} class={pill}>
             {l.label}
           </a>
         ))}
       </nav>
     </header>
 
-    <section id="papers" class="flex flex-col gap-4">
+    <section id="papers" class="flex scroll-mt-8 flex-col gap-4">
+      <div class="bg-gold h-2 w-24 rounded-full"></div>
       <h2 class={heading}>Featured papers</h2>
-      <ul class="flex flex-col gap-4">
-        {site.papers.map((paper) => (
-          <li class="flex flex-col gap-1">
-            {paper.href ? (
-              <a href={paper.href} class={`${link} w-fit`}>
-                {paper.title}
-              </a>
-            ) : (
-              <span>{paper.title}</span>
-            )}
-            <span class={meta}>
-              {paper.venue} {paper.year}
-            </span>
-          </li>
-        ))}
+      <ul class="flex flex-col gap-3">
+        {site.papers.map((paper) => {
+          const body = (
+            <>
+              <span class="font-medium">{paper.title}</span>
+              <span class={meta}>
+                {paper.venue} {paper.year}
+              </span>
+            </>
+          )
+          return (
+            <li>
+              {paper.href ? (
+                <a href={paper.href} class={`${card} flex flex-col gap-1`}>
+                  {body}
+                </a>
+              ) : (
+                <div class={`${card} flex flex-col gap-1`}>{body}</div>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </section>
 
-    <section id="writing" class="flex flex-col gap-4">
+    <section id="writing" class="flex scroll-mt-8 flex-col gap-4">
+      <div class="bg-gold h-2 w-24 rounded-full"></div>
       <h2 class={heading}>Writing</h2>
-      <ul class="flex flex-col gap-4">
+      <ul class="flex flex-col gap-3">
         {posts.map((post) => (
-          <li class="flex max-w-prose items-start gap-4 md:gap-5">
+          <li>
             <a
               href={`/blog/${post.id}`}
-              tabindex="-1"
-              aria-hidden="true"
-              class="shrink-0"
+              class={`${card} flex items-start gap-4 md:gap-5`}
             >
               <Image
                 src={post.data.cover.src}
                 alt=""
                 widths={[160, 320]}
                 sizes="(min-width: 48rem) 10rem, 6rem"
-                class="aspect-3/2 w-24 rounded-md object-cover md:w-40"
+                class="aspect-3/2 w-24 shrink-0 rounded-md object-cover md:w-40"
               />
+              <div class="flex flex-col gap-1">
+                <span class="font-medium">{post.data.title}</span>
+                <time datetime={post.data.date.toISOString()} class={meta}>
+                  {formatDate(post.data.date)}
+                </time>
+                <p class="pt-1 text-sm leading-relaxed text-muted-foreground max-md:hidden">
+                  {post.data.description}
+                </p>
+              </div>
             </a>
-            <div class="flex flex-col gap-1">
-              <a href={`/blog/${post.id}`} class={`${link} w-fit`}>
-                {post.data.title}
-              </a>
-              <time datetime={post.data.date.toISOString()} class={meta}>
-                {formatDate(post.data.date)}
-              </time>
-              <p class="pt-1 text-sm leading-relaxed text-muted-foreground max-md:hidden">
-                {post.data.description}
-              </p>
-            </div>
           </li>
         ))}
       </ul>

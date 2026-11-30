@@ -23,12 +23,15 @@ const pageTitle = title ? `${title} · ${site.title}` : site.title
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
-    <!-- Light by default; a saved choice from the toggle applies before the first paint. -->
+    <!-- The saved choice from the toggle, else the system setting. Runs before
+         the first paint so the page never flashes the wrong theme. -->
     <script is:inline>
       try {
-        if (localStorage.getItem("theme") === "dark") {
-          document.documentElement.classList.add("dark")
-        }
+        const saved = localStorage.getItem("theme")
+        const dark = saved
+          ? saved === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches
+        document.documentElement.classList.toggle("dark", dark)
       } catch {}
     </script>
   </head>
@@ -36,20 +39,23 @@ const pageTitle = title ? `${title} · ${site.title}` : site.title
   <body class="reading-layout flex min-h-svh flex-col bg-stripes print:bg-none">
     <div class="reading-paper mx-auto flex w-full flex-1 flex-col bg-background">
       <header class="reading-masthead flex items-center print:hidden">
-        <a href="/" class="font-heading text-sm font-semibold tracking-tight">
+        <a href="/" class="font-heading text-sm font-bold tracking-tight">
           {site.title}
         </a>
-        <span class="masthead-caption"></span>
-        <Button
-          id="theme-toggle"
-          variant="ghost"
-          size="icon-lg"
-          aria-label="Toggle dark theme"
-          aria-pressed="false"
-        >
-          <SunIcon className="theme-sun" />
-          <MoonIcon className="theme-moon" />
-        </Button>
+        <nav aria-label="Site" class="masthead-nav">
+          <a href="/#papers">Papers</a>
+          <a href="/#writing">Writing</a>
+          <Button
+            id="theme-toggle"
+            variant="ghost"
+            size="icon-lg"
+            aria-label="Toggle dark theme"
+            aria-pressed="false"
+          >
+            <SunIcon className="theme-sun" />
+            <MoonIcon className="theme-moon" />
+          </Button>
+        </nav>
       </header>
       <main class="flex flex-1 flex-col">
         <slot />

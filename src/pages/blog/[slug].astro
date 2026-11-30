@@ -45,7 +45,7 @@ const minutes = readingMinutes(post.body)
         loading="eager"
         fetchpriority="high"
       />
-      <h1 id="post-title">{post.data.title}</h1>
+      <h1 id="post-title" class="text-gold">{post.data.title}</h1>
       <p class="journal-deck">{post.data.description}</p>
       <div class="journal-meta">
         <span class="journal-byline">By {site.name}</span>
